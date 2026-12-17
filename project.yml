@@ -14,6 +14,8 @@ targets:
     platform: iOS
     sources:
       - path: ShopSphere
+    resources:
+      - path: ShopSphere/Resources
     settings:
       base:
         GENERATE_INFOPLIST_FILE: YES

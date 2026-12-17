@@ -13,20 +13,7 @@ struct MainTabView: View {
             // MARK: Home Tab
 
             NavigationStack {
-                VStack(spacing: 12) {
-                    Image(systemName: "bag")
-                        .font(.system(size: 36))
-                        .foregroundStyle(AppColors.accent)
-
-                    Text("Home")
-                        .font(.title2.bold())
-
-                    Text("Your ShopSphere home screen starts here.")
-                        .foregroundStyle(AppColors.secondaryText)
-                }
-                .frame(maxWidth: .infinity, maxHeight: .infinity)
-                .background(AppColors.background)
-                .navigationTitle("ShopSphere")
+                HomeBuilder.build()
             }
             .tabItem {
                 Label("Home", systemImage: "house")
@@ -62,6 +49,6 @@ struct MainTabView: View {
                 Label("Account", systemImage: "person")
             }
         }
-        .tint(AppColors.accent)
+        .tint(AppTheme.Colors.buttonBGColor)
     }
 }
