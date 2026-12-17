@@ -19,7 +19,7 @@ struct CategoryShortcutView: View {
                     .clipShape(RoundedRectangle(cornerRadius: 17))
 
                 Text(category.displayName)
-                    .font(.system(size: 14, weight: .medium))
+                    .font(.system(size: 12, weight: .medium))
                     .foregroundStyle(AppTheme.Colors.primary)
                     .lineLimit(1)
                     .minimumScaleFactor(0.8)

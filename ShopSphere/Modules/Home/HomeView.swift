@@ -67,10 +67,10 @@ struct HomeView: View {
                 .accessibilityLabel("Search with camera")
             }
             .padding(.horizontal, 28)
-            .padding(.top, 104)
+            .padding(.top, 70)
             Spacer(minLength: 0)
         }
-        .frame(height: 382)
+        .frame(height: 270)
         .frame(maxWidth: .infinity)
         .background(AppTheme.Colors.buttonBGColor)
         .clipShape(
