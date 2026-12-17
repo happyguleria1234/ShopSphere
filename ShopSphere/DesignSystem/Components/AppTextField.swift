@@ -1,4 +1,5 @@
 import SwiftUI
+import UIKit
 
 // MARK: - App Text Field Style
 
@@ -7,22 +8,22 @@ struct AppTextFieldStyle {
 
     // MARK: Colors
 
-    var backgroundColor: Color = .white
-    var textColor: Color = AppColors.primary
-    var placeholderColor: Color = AppColors.secondaryText
-    var borderColor: Color = .clear
+    var backgroundColor: Color = AppTheme.Colors.surface
+    var textColor: Color = AppTheme.Colors.primary
+    var placeholderColor: Color = AppTheme.Colors.secondaryText
+    var borderColor: Color = AppTheme.Colors.border
 
     // MARK: Shape and Opacity
 
-    var cornerRadius: CGFloat = 12
+    var cornerRadius: CGFloat = AppTheme.Shape.cornerRadius
     var borderWidth: CGFloat = 1
     var backgroundOpacity: Double = 1
 
     // MARK: Spacing and Typography
 
-    var horizontalPadding: CGFloat = 16
-    var verticalPadding: CGFloat = 16
-    var font: Font = .body
+    var horizontalPadding: CGFloat = AppTheme.Spacing.fieldHorizontalPadding
+    var verticalPadding: CGFloat = AppTheme.Spacing.fieldVerticalPadding
+    var font: Font = AppTheme.Typography.input
 }
 
 // MARK: - App Text Field
@@ -57,7 +58,6 @@ struct AppTextField: View {
             switch type {
             case .text:
                 textInput
-
             case .secure:
                 secureInput
             }
