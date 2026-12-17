@@ -1,0 +1,21 @@
+name: ShopSphere
+options:
+  deploymentTarget:
+    iOS: "17.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    PRODUCT_BUNDLE_IDENTIFIER: com.happyguleria.ShopSphere
+    TARGETED_DEVICE_FAMILY: "1,2"
+targets:
+  ShopSphere:
+    type: application
+    platform: iOS
+    sources:
+      - path: ShopSphere
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
