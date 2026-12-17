@@ -12,26 +12,34 @@
 		1641424AE0AC2C4745A8D1F2 /* ShopSphereApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = D6C02E0C306BDD8A942555E0 /* ShopSphereApp.swift */; };
 		1AA6FEAF8C59E46E06009494 /* LoginPresenter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A74CBC861ABC553BFA03D30 /* LoginPresenter.swift */; };
 		1E88DADA2A677B276E56A7F0 /* AppColors.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9E65BD2299047E06D73CB636 /* AppColors.swift */; };
+		33301AA19B163C1772034075 /* AppTextField.swift in Sources */ = {isa = PBXBuildFile; fileRef = 22FD1E30715C0B8FFD8687AE /* AppTextField.swift */; };
 		33AE2B2469FF0FB3758B4A8C /* NetworkClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB5BDE10BE0C9F4FB19DC514 /* NetworkClient.swift */; };
+		4AC2B5A29E9C9F2D89E54CCB /* AppButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 75ADAFC452ECA51B60BECABF /* AppButton.swift */; };
 		74D035D5221A039686C3097C /* LoginEntity.swift in Sources */ = {isa = PBXBuildFile; fileRef = ADFE27267825F21205F0D116 /* LoginEntity.swift */; };
+		79C62E84C8CA489EE794BB9C /* AppTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01FF87E5E085E96C5E5526AF /* AppTheme.swift */; };
 		7E8B061C563F936CCA12242C /* SplashView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E9CEEE2EDC6D8923232D8D73 /* SplashView.swift */; };
 		81E76B7962FAF9A22F9014CD /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 26B54AE1C7D3305229B00C6D /* RootView.swift */; };
 		9147B41B7866D8C7D252DFCE /* LoginInteractor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1E68FC4A04CF5DEE6B8794AB /* LoginInteractor.swift */; };
 		9BB756F33C482422E1A715E2 /* LoginBuilder.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA63C51534049E6BF1800992 /* LoginBuilder.swift */; };
+		B8EC48BB4E01A43272F9C7CF /* AppStrings.swift in Sources */ = {isa = PBXBuildFile; fileRef = E0DD2A39E6EF7E3E25B1EDF9 /* AppStrings.swift */; };
 		CB44FE86166E2088952B8DD5 /* AppState.swift in Sources */ = {isa = PBXBuildFile; fileRef = A76227360B71AC49D91B33AC /* AppState.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		01FF87E5E085E96C5E5526AF /* AppTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppTheme.swift; sourceTree = "<group>"; };
 		1E68FC4A04CF5DEE6B8794AB /* LoginInteractor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoginInteractor.swift; sourceTree = "<group>"; };
+		22FD1E30715C0B8FFD8687AE /* AppTextField.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppTextField.swift; sourceTree = "<group>"; };
 		26B54AE1C7D3305229B00C6D /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
 		5A74CBC861ABC553BFA03D30 /* LoginPresenter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoginPresenter.swift; sourceTree = "<group>"; };
+		75ADAFC452ECA51B60BECABF /* AppButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppButton.swift; sourceTree = "<group>"; };
 		9E65BD2299047E06D73CB636 /* AppColors.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppColors.swift; sourceTree = "<group>"; };
 		A28C24475E642523E668A6D9 /* MainTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainTabView.swift; sourceTree = "<group>"; };
 		A76227360B71AC49D91B33AC /* AppState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppState.swift; sourceTree = "<group>"; };
 		ADFE27267825F21205F0D116 /* LoginEntity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoginEntity.swift; sourceTree = "<group>"; };
 		BA63C51534049E6BF1800992 /* LoginBuilder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoginBuilder.swift; sourceTree = "<group>"; };
-		C6FB9D3F5D8786DE4D4743D7 /* ShopSphere.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = ShopSphere.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		C6FB9D3F5D8786DE4D4743D7 /* ShopSphere.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = ShopSphere.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		D6C02E0C306BDD8A942555E0 /* ShopSphereApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShopSphereApp.swift; sourceTree = "<group>"; };
+		E0DD2A39E6EF7E3E25B1EDF9 /* AppStrings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppStrings.swift; sourceTree = "<group>"; };
 		E151CBEF756BF7F80E408FCF /* LoginView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoginView.swift; sourceTree = "<group>"; };
 		E9CEEE2EDC6D8923232D8D73 /* SplashView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SplashView.swift; sourceTree = "<group>"; };
 		FB5BDE10BE0C9F4FB19DC514 /* NetworkClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NetworkClient.swift; sourceTree = "<group>"; };
@@ -50,6 +58,9 @@
 			isa = PBXGroup;
 			children = (
 				9E65BD2299047E06D73CB636 /* AppColors.swift */,
+				E0DD2A39E6EF7E3E25B1EDF9 /* AppStrings.swift */,
+				01FF87E5E085E96C5E5526AF /* AppTheme.swift */,
+				EA1C4D8890D2BE680A235424 /* Components */,
 			);
 			path = DesignSystem;
 			sourceTree = "<group>";
@@ -145,6 +156,15 @@
 			path = App;
 			sourceTree = "<group>";
 		};
+		EA1C4D8890D2BE680A235424 /* Components */ = {
+			isa = PBXGroup;
+			children = (
+				75ADAFC452ECA51B60BECABF /* AppButton.swift */,
+				22FD1E30715C0B8FFD8687AE /* AppTextField.swift */,
+			);
+			path = Components;
+			sourceTree = "<group>";
+		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
@@ -173,6 +193,8 @@
 			attributes = {
 				BuildIndependentTargetsInParallel = YES;
 				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+				};
 			};
 			buildConfigurationList = 74B519A0A358D651D2557436 /* Build configuration list for PBXProject "ShopSphere" */;
 			developmentRegion = en;
@@ -198,8 +220,12 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				4AC2B5A29E9C9F2D89E54CCB /* AppButton.swift in Sources */,
 				1E88DADA2A677B276E56A7F0 /* AppColors.swift in Sources */,
 				CB44FE86166E2088952B8DD5 /* AppState.swift in Sources */,
+				B8EC48BB4E01A43272F9C7CF /* AppStrings.swift in Sources */,
+				33301AA19B163C1772034075 /* AppTextField.swift in Sources */,
+				79C62E84C8CA489EE794BB9C /* AppTheme.swift in Sources */,
 				9BB756F33C482422E1A715E2 /* LoginBuilder.swift in Sources */,
 				74D035D5221A039686C3097C /* LoginEntity.swift in Sources */,
 				9147B41B7866D8C7D252DFCE /* LoginInteractor.swift in Sources */,
@@ -286,21 +312,14 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
-				CURRENT_PROJECT_VERSION = 1;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_CFBundleDisplayName = ShopSphere;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1;
 				SDKROOT = iphoneos;
-				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
-				SUPPORTS_MACCATALYST = NO;
-				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
-				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Release;
@@ -310,21 +329,14 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
-				CURRENT_PROJECT_VERSION = 1;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_CFBundleDisplayName = ShopSphere;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1;
 				SDKROOT = iphoneos;
-				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
-				SUPPORTS_MACCATALYST = NO;
-				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
-				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Debug;

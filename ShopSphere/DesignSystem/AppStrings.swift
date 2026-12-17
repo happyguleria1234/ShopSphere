@@ -55,6 +55,7 @@ enum AppStrings {
         static let requestFailed = "We couldn't complete your request. Please try again."
         static let decodingFailed = "We couldn't read the server response."
         static let requestEncodingFailed = "We couldn't prepare the request."
+        static let invalidCredentials = "The username or password you entered is incorrect."
         static let unauthorized = "Your session has expired. Please sign in again."
         static let forbidden = "You don't have permission to perform this action."
         static let notFound = "The requested information couldn't be found."
