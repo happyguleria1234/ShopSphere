@@ -1,21 +1,78 @@
+import Combine
 import Foundation
-protocol AuthRepositoryProtocol { func login(username: String, password: String) async throws -> LoginResponseDTO }
+
+// MARK: - Authentication Repository
+
+/// Describes the authentication operations available to the Login module.
+protocol AuthRepositoryProtocol {
+
+    /// Authenticates a user and publishes the login response.
+    func login(
+        username: String,
+        password: String
+    ) -> AnyPublisher<LoginResponseDTO, NetworkError>
+}
+
+// MARK: - Authentication Repository Implementation
+
+/// Connects the Login feature to the authentication API through NetworkClient.
 final class AuthRepository: AuthRepositoryProtocol {
-    private let network: NetworkClientProtocol
-    init(network: NetworkClientProtocol = NetworkClient()) { self.network = network }
-    func login(username: String, password: String) async throws -> LoginResponseDTO {
-        let url = URL(string: "https://dummyjson.com/auth/login")!
-        var request = URLRequest(url: url)
+
+    private let networkClient: NetworkClientProtocol
+    private let baseURL = URL(string: "https://dummyjson.com")!
+
+    init(networkClient: NetworkClientProtocol = NetworkClient()) {
+        self.networkClient = networkClient
+    }
+
+    /// Creates and sends the login request.
+    func login(
+        username: String,
+        password: String
+    ) -> AnyPublisher<LoginResponseDTO, NetworkError> {
+
+        let endpoint = baseURL.appendingPathComponent("auth/login")
+
+        var request = URLRequest(url: endpoint)
         request.httpMethod = "POST"
         request.setValue("application/json", forHTTPHeaderField: "Content-Type")
-        request.httpBody = try JSONEncoder().encode(LoginRequestDTO(username: username, password: password))
-        return try await network.send(request)
+
+        do {
+            request.httpBody = try JSONEncoder().encode(
+                LoginRequestDTO(username: username, password: password)
+            )
+        } catch {
+            return Fail(error: NetworkError.encoding(error))
+                .eraseToAnyPublisher()
+        }
+
+        return networkClient.request(
+            request,
+            responseType: LoginResponseDTO.self
+        )
     }
 }
+
+// MARK: - Login Interactor
+
+/// Contains the authentication use case for the Login feature.
 final class LoginInteractor {
+
     private let repository: AuthRepositoryProtocol
-    init(repository: AuthRepositoryProtocol = AuthRepository()) { self.repository = repository }
-    func login(username: String, password: String) async throws -> LoginResponseDTO {
-        try await repository.login(username: username, password: password)
+
+    init(repository: AuthRepositoryProtocol = AuthRepository()) {
+        self.repository = repository
+    }
+
+    /// Executes the login use case and returns its publisher to the Presenter.
+    func login(
+        username: String,
+        password: String
+    ) -> AnyPublisher<LoginResponseDTO, NetworkError> {
+
+        repository.login(
+            username: username,
+            password: password
+        )
     }
 }
