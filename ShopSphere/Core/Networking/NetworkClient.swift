@@ -82,7 +82,7 @@ final class NetworkClient: NetworkClientProtocol {
                 guard let response = output.response as? HTTPURLResponse else {
                     throw NetworkError.invalidResponse
                 }
-                if response.statusCode == 401 || response.statusCode == 400 {
+                if response.statusCode == 401 {
                     throw NetworkError.invalidCredentials
                 }
                 guard (200..<300).contains(response.statusCode) else {
