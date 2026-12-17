@@ -40,7 +40,7 @@ final class LoginPresenter: ObservableObject {
         let trimmedUsername = username.trimmingCharacters(in: .whitespacesAndNewlines)
 
         guard !trimmedUsername.isEmpty, !password.isEmpty else {
-            errorMessage = "Please enter your username and password."
+            errorMessage = AppStrings.Authentication.emptyCredentials
             return
         }
 
