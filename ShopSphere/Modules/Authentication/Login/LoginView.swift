@@ -18,16 +18,16 @@ struct LoginView: View {
     /// Shared appearance for the username and password inputs.
     private var loginTextFieldStyle: AppTextFieldStyle {
         AppTextFieldStyle(
-            backgroundColor: .white,
-            textColor: AppColors.primary,
-            placeholderColor: AppColors.secondaryText,
-            borderColor: AppColors.secondaryText.opacity(0.25),
-            cornerRadius: 12,
+            backgroundColor: AppTheme.Colors.surface,
+            textColor: AppTheme.Colors.primary,
+            placeholderColor: AppTheme.Colors.secondaryText,
+            borderColor: AppTheme.Colors.border,
+            cornerRadius: AppTheme.Shape.cornerRadius,
             borderWidth: 1,
             backgroundOpacity: 1,
-            horizontalPadding: 16,
-            verticalPadding: 16,
-            font: .body
+            horizontalPadding: AppTheme.Spacing.fieldHorizontalPadding,
+            verticalPadding: AppTheme.Spacing.fieldVerticalPadding,
+            font: AppTheme.Typography.input
         )
     }
 
@@ -35,7 +35,6 @@ struct LoginView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 24) {
-
             Spacer()
 
             // MARK: Header
@@ -43,11 +42,11 @@ struct LoginView: View {
             VStack(alignment: .leading, spacing: 8) {
                 Text("Welcome back")
                     .font(.system(size: 32, weight: .bold))
-                    .foregroundStyle(AppColors.primary)
+                    .foregroundStyle(AppTheme.Colors.primary)
 
                 Text("Sign in to continue shopping.")
                     .font(.subheadline)
-                    .foregroundStyle(AppColors.secondaryText)
+                    .foregroundStyle(AppTheme.Colors.secondaryText)
             }
 
             // MARK: Input Fields
@@ -76,32 +75,21 @@ struct LoginView: View {
             if let message = presenter.errorMessage {
                 Text(message)
                     .font(.footnote)
-                    .foregroundStyle(.red)
+                    .foregroundStyle(AppTheme.Colors.error)
             }
 
             // MARK: Sign In Button
 
-            Button(action: presenter.login) {
-                Group {
-                    if presenter.isLoading {
-                        ProgressView()
-                            .tint(.white)
-                    } else {
-                        Text("Sign In")
-                            .fontWeight(.semibold)
-                    }
-                }
-                .frame(maxWidth: .infinity)
-                .padding(.vertical, 16)
-                .foregroundStyle(.white)
-                .background(AppColors.accent)
-                .clipShape(RoundedRectangle(cornerRadius: 12))
-            }
-            .disabled(presenter.isLoading)
+            AppButton(
+                title: "Sign In",
+                action: presenter.login,
+                isLoading: presenter.isLoading,
+                isDisabled: presenter.isLoading
+            )
 
             Spacer()
         }
-        .padding(24)
-        .background(AppColors.background.ignoresSafeArea())
+        .padding(AppTheme.Spacing.screenPadding)
+        .background(AppTheme.Colors.background.ignoresSafeArea())
     }
 }
