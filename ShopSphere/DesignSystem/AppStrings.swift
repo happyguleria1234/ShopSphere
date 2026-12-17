@@ -29,7 +29,7 @@ enum AppStrings {
 
     enum Authentication {
         static let welcomeBack = "Welcome back"
-        static let signInSubtitle = "Sign in to continue shopping."
+        static let signInSubtitle = "Please fill E-mail & password to login your \n Shopy application account."
         static let usernamePlaceholder = "Username"
         static let passwordPlaceholder = "Password"
         static let signIn = "Sign In"

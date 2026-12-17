@@ -7,7 +7,7 @@ struct AppButtonConfiguration {
 
     // MARK: Colors
 
-    var backgroundColor: Color = AppTheme.Colors.accent
+    var backgroundColor: Color = AppTheme.Colors.buttonBGColor
     var foregroundColor: Color = AppTheme.Colors.surface
     var borderColor: Color = .clear
     var disabledBackgroundColor: Color = AppTheme.Colors.secondaryText.opacity(0.25)

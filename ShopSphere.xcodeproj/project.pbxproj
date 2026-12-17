@@ -15,6 +15,7 @@
 		33301AA19B163C1772034075 /* AppTextField.swift in Sources */ = {isa = PBXBuildFile; fileRef = 22FD1E30715C0B8FFD8687AE /* AppTextField.swift */; };
 		33AE2B2469FF0FB3758B4A8C /* NetworkClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB5BDE10BE0C9F4FB19DC514 /* NetworkClient.swift */; };
 		4AC2B5A29E9C9F2D89E54CCB /* AppButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 75ADAFC452ECA51B60BECABF /* AppButton.swift */; };
+		6ACFA88630D3AD10002A6A98 /* Media.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 6ACFA88530D3AD10002A6A98 /* Media.xcassets */; };
 		74D035D5221A039686C3097C /* LoginEntity.swift in Sources */ = {isa = PBXBuildFile; fileRef = ADFE27267825F21205F0D116 /* LoginEntity.swift */; };
 		79C62E84C8CA489EE794BB9C /* AppTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01FF87E5E085E96C5E5526AF /* AppTheme.swift */; };
 		7E8B061C563F936CCA12242C /* SplashView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E9CEEE2EDC6D8923232D8D73 /* SplashView.swift */; };
@@ -22,6 +23,7 @@
 		9147B41B7866D8C7D252DFCE /* LoginInteractor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1E68FC4A04CF5DEE6B8794AB /* LoginInteractor.swift */; };
 		9BB756F33C482422E1A715E2 /* LoginBuilder.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA63C51534049E6BF1800992 /* LoginBuilder.swift */; };
 		B8EC48BB4E01A43272F9C7CF /* AppStrings.swift in Sources */ = {isa = PBXBuildFile; fileRef = E0DD2A39E6EF7E3E25B1EDF9 /* AppStrings.swift */; };
+		BF13BE8E3BCC77D27C295271 /* README.md in Resources */ = {isa = PBXBuildFile; fileRef = 5198A95F406A8612E4F947B6 /* README.md */; };
 		CB44FE86166E2088952B8DD5 /* AppState.swift in Sources */ = {isa = PBXBuildFile; fileRef = A76227360B71AC49D91B33AC /* AppState.swift */; };
 /* End PBXBuildFile section */
 
@@ -30,7 +32,9 @@
 		1E68FC4A04CF5DEE6B8794AB /* LoginInteractor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoginInteractor.swift; sourceTree = "<group>"; };
 		22FD1E30715C0B8FFD8687AE /* AppTextField.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppTextField.swift; sourceTree = "<group>"; };
 		26B54AE1C7D3305229B00C6D /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
+		5198A95F406A8612E4F947B6 /* README.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = README.md; sourceTree = "<group>"; };
 		5A74CBC861ABC553BFA03D30 /* LoginPresenter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoginPresenter.swift; sourceTree = "<group>"; };
+		6ACFA88530D3AD10002A6A98 /* Media.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Media.xcassets; sourceTree = "<group>"; };
 		75ADAFC452ECA51B60BECABF /* AppButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppButton.swift; sourceTree = "<group>"; };
 		9E65BD2299047E06D73CB636 /* AppColors.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppColors.swift; sourceTree = "<group>"; };
 		A28C24475E642523E668A6D9 /* MainTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainTabView.swift; sourceTree = "<group>"; };
@@ -81,6 +85,15 @@
 			name = Products;
 			sourceTree = "<group>";
 		};
+		49080BF2803F66D1AEFBA51C /* Images */ = {
+			isa = PBXGroup;
+			children = (
+				5198A95F406A8612E4F947B6 /* README.md */,
+				6ACFA88530D3AD10002A6A98 /* Media.xcassets */,
+			);
+			path = Images;
+			sourceTree = "<group>";
+		};
 		5075531C471780F0E9E65E62 /* Core */ = {
 			isa = PBXGroup;
 			children = (
@@ -96,6 +109,7 @@
 				5075531C471780F0E9E65E62 /* Core */,
 				1AD59DDCB7DE057D3CB75BDD /* DesignSystem */,
 				7815DBF87B003ECB021F061C /* Modules */,
+				A240AE0E2A26B857BA3DE3D7 /* Resources */,
 			);
 			path = ShopSphere;
 			sourceTree = "<group>";
@@ -132,6 +146,14 @@
 				B60D7C72F30D6483782AD1A9 /* Login */,
 			);
 			path = Authentication;
+			sourceTree = "<group>";
+		};
+		A240AE0E2A26B857BA3DE3D7 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				49080BF2803F66D1AEFBA51C /* Images */,
+			);
+			path = Resources;
 			sourceTree = "<group>";
 		};
 		B60D7C72F30D6483782AD1A9 /* Login */ = {
@@ -173,6 +195,7 @@
 			buildConfigurationList = 027C72DD4A9E2905FBEED3B6 /* Build configuration list for PBXNativeTarget "ShopSphere" */;
 			buildPhases = (
 				DF085EE5F09D9F6C49BFBC95 /* Sources */,
+				07F1AC81896B19303D865EBC /* Resources */,
 			);
 			buildRules = (
 			);
@@ -193,8 +216,6 @@
 			attributes = {
 				BuildIndependentTargetsInParallel = YES;
 				LastUpgradeCheck = 1600;
-				TargetAttributes = {
-				};
 			};
 			buildConfigurationList = 74B519A0A358D651D2557436 /* Build configuration list for PBXProject "ShopSphere" */;
 			developmentRegion = en;
@@ -214,6 +235,18 @@
 			);
 		};
 /* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		07F1AC81896B19303D865EBC /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				6ACFA88630D3AD10002A6A98 /* Media.xcassets in Resources */,
+				BF13BE8E3BCC77D27C295271 /* README.md in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
 		DF085EE5F09D9F6C49BFBC95 /* Sources */ = {

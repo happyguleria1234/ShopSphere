@@ -12,8 +12,8 @@ struct SplashView: View {
     var body: some View {
         VStack(spacing: 12) {
 
-            Image(systemName: "bag.fill")
-                .font(.system(size: 60, weight: .semibold))
+            Image("splashLogo")
+                .frame(width: 70,height: 70)
                 .foregroundStyle(AppColors.white)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
