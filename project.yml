@@ -16,8 +16,6 @@ targets:
       - path: ShopSphere
     settings:
       base:
+        GENERATE_INFOPLIST_FILE: YES
         INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
         INFOPLIST_KEY_UILaunchScreen_Generation: YES
-        INFOPLIST_KEY_UIStatusBarStyle: UIStatusBarStyleDefault
-        GENERATE_INFOPLIST_FILE: YES
-        PRODUCT_NAME: ShopSphere
