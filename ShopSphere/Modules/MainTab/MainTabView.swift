@@ -13,7 +13,7 @@ struct MainTabView: View {
             // MARK: Home Tab
 
             NavigationStack {
-                HomeView()
+                HomeBuilder.build()
             }
             .tabItem {
                 Label("Home", systemImage: "house")
