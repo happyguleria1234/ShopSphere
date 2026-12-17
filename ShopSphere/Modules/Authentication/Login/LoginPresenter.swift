@@ -3,7 +3,7 @@ import Foundation
 
 // MARK: - Login Presenter
 
-/// Owns the Login screen state and coordinates user actions with the Interactor.
+/// Owns the Login screen state and coordinates authentication with the Interactor.
 @MainActor
 final class LoginPresenter: ObservableObject {
 
@@ -14,6 +14,7 @@ final class LoginPresenter: ObservableObject {
 
     @Published private(set) var isLoading = false
     @Published private(set) var errorMessage: String?
+    @Published private(set) var currentUser: AuthUserDTO?
 
     // MARK: Dependencies
 
@@ -34,9 +35,8 @@ final class LoginPresenter: ObservableObject {
 
     // MARK: User Actions
 
-    /// Validates the input and starts the Combine authentication pipeline.
+    /// Signs in, validates the saved access token with /auth/me, then enters the app.
     func login() {
-
         let trimmedUsername = username.trimmingCharacters(in: .whitespacesAndNewlines)
 
         guard !trimmedUsername.isEmpty, !password.isEmpty else {
@@ -47,25 +47,25 @@ final class LoginPresenter: ObservableObject {
         isLoading = true
         errorMessage = nil
 
-        interactor.login(
-            username: trimmedUsername,
-            password: password
-        )
-        .receive(on: DispatchQueue.main)
-        .sink(
-            receiveCompletion: { [weak self] completion in
-                guard let self else { return }
-
-                self.isLoading = false
-
-                if case .failure(let error) = completion {
-                    self.errorMessage = error.localizedDescription
-                }
-            },
-            receiveValue: { [weak self] _ in
-                self?.onSuccess()
+        interactor.login(username: trimmedUsername, password: password)
+            .flatMap { [interactor] _ in
+                interactor.currentUser()
             }
-        )
-        .store(in: &cancellables)
+            .receive(on: DispatchQueue.main)
+            .sink(
+                receiveCompletion: { [weak self] completion in
+                    guard let self else { return }
+                    self.isLoading = false
+
+                    if case .failure(let error) = completion {
+                        self.errorMessage = error.localizedDescription
+                    }
+                },
+                receiveValue: { [weak self] user in
+                    self?.currentUser = user
+                    self?.onSuccess()
+                }
+            )
+            .store(in: &cancellables)
     }
 }
