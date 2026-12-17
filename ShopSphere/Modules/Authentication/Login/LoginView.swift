@@ -40,11 +40,11 @@ struct LoginView: View {
             // MARK: Header
 
             VStack(alignment: .leading, spacing: 8) {
-                Text("Welcome back")
+                Text(AppStrings.Authentication.welcomeBack)
                     .font(.system(size: 32, weight: .bold))
                     .foregroundStyle(AppTheme.Colors.primary)
 
-                Text("Sign in to continue shopping.")
+                Text(AppStrings.Authentication.signInSubtitle)
                     .font(.subheadline)
                     .foregroundStyle(AppTheme.Colors.secondaryText)
             }
@@ -53,7 +53,7 @@ struct LoginView: View {
 
             VStack(spacing: 14) {
                 AppTextField(
-                    title: "Username",
+                    title: AppStrings.Authentication.usernamePlaceholder,
                     text: $presenter.username,
                     style: loginTextFieldStyle,
                     textContentType: .username,
@@ -62,7 +62,7 @@ struct LoginView: View {
                 )
 
                 AppTextField(
-                    title: "Password",
+                    title: AppStrings.Authentication.passwordPlaceholder,
                     text: $presenter.password,
                     type: .secure,
                     style: loginTextFieldStyle,
@@ -81,7 +81,7 @@ struct LoginView: View {
             // MARK: Sign In Button
 
             AppButton(
-                title: "Sign In",
+                title: AppStrings.Authentication.signIn,
                 action: presenter.login,
                 isLoading: presenter.isLoading,
                 isDisabled: presenter.isLoading
