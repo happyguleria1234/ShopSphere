@@ -13,41 +13,61 @@ struct LoginView: View {
         _presenter = StateObject(wrappedValue: presenter)
     }
 
+    // MARK: Text Field Styling
+
+    /// Shared appearance for the username and password inputs.
+    private var loginTextFieldStyle: AppTextFieldStyle {
+        AppTextFieldStyle(
+            backgroundColor: AppTheme.Colors.surface,
+            textColor: AppTheme.Colors.primary,
+            placeholderColor: AppTheme.Colors.secondaryText,
+            borderColor: AppTheme.Colors.border,
+            cornerRadius: AppTheme.Shape.cornerRadius,
+            borderWidth: 1,
+            backgroundOpacity: 1,
+            horizontalPadding: AppTheme.Spacing.fieldHorizontalPadding,
+            verticalPadding: AppTheme.Spacing.fieldVerticalPadding,
+            font: AppTheme.Typography.input
+        )
+    }
+
     // MARK: View Body
 
     var body: some View {
         VStack(alignment: .leading, spacing: 24) {
-
             Spacer()
 
             // MARK: Header
 
             VStack(alignment: .leading, spacing: 8) {
-                Text("Welcome back")
+                Text(AppStrings.Authentication.welcomeBack)
                     .font(.system(size: 32, weight: .bold))
-                    .foregroundStyle(AppColors.primary)
+                    .foregroundStyle(AppTheme.Colors.primary)
 
-                Text("Sign in to continue shopping.")
+                Text(AppStrings.Authentication.signInSubtitle)
                     .font(.subheadline)
-                    .foregroundStyle(AppColors.secondaryText)
+                    .foregroundStyle(AppTheme.Colors.secondaryText)
             }
 
             // MARK: Input Fields
 
             VStack(spacing: 14) {
-                TextField("Username", text: $presenter.username)
-                    .textInputAutocapitalization(.never)
-                    .autocorrectionDisabled()
-                    .textContentType(.username)
-                    .padding()
-                    .background(.white)
-                    .clipShape(RoundedRectangle(cornerRadius: 12))
+                AppTextField(
+                    title: AppStrings.Authentication.usernamePlaceholder,
+                    text: $presenter.username,
+                    style: loginTextFieldStyle,
+                    textContentType: .username,
+                    autocapitalization: .never,
+                    disablesAutocorrection: true
+                )
 
-                SecureField("Password", text: $presenter.password)
-                    .textContentType(.password)
-                    .padding()
-                    .background(.white)
-                    .clipShape(RoundedRectangle(cornerRadius: 12))
+                AppTextField(
+                    title: AppStrings.Authentication.passwordPlaceholder,
+                    text: $presenter.password,
+                    type: .secure,
+                    style: loginTextFieldStyle,
+                    textContentType: .password
+                )
             }
 
             // MARK: Error Message
@@ -55,32 +75,21 @@ struct LoginView: View {
             if let message = presenter.errorMessage {
                 Text(message)
                     .font(.footnote)
-                    .foregroundStyle(.red)
+                    .foregroundStyle(AppTheme.Colors.error)
             }
 
             // MARK: Sign In Button
 
-            Button(action: presenter.login) {
-                Group {
-                    if presenter.isLoading {
-                        ProgressView()
-                            .tint(.white)
-                    } else {
-                        Text("Sign In")
-                            .fontWeight(.semibold)
-                    }
-                }
-                .frame(maxWidth: .infinity)
-                .padding(.vertical, 16)
-                .foregroundStyle(.white)
-                .background(AppColors.accent)
-                .clipShape(RoundedRectangle(cornerRadius: 12))
-            }
-            .disabled(presenter.isLoading)
+            AppButton(
+                title: AppStrings.Authentication.signIn,
+                action: presenter.login,
+                isLoading: presenter.isLoading,
+                isDisabled: presenter.isLoading
+            )
 
             Spacer()
         }
-        .padding(24)
-        .background(AppColors.background.ignoresSafeArea())
+        .padding(AppTheme.Spacing.screenPadding)
+        .background(AppTheme.Colors.background.ignoresSafeArea())
     }
 }

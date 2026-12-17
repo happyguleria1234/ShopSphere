@@ -2,14 +2,12 @@ import SwiftUI
 
 // MARK: - App Colors
 
-/// Centralized color palette for consistent application styling.
+/// Compatibility accessors that forward to the centralized AppTheme palette.
 enum AppColors {
-
-    static let primary = Color(red: 0.20, green: 0.25, blue: 0.31)
-
-    static let accent = Color(red: 0.91, green: 0.38, blue: 0.30)
-
-    static let background = Color(red: 0.98, green: 0.98, blue: 0.97)
-
-    static let secondaryText = Color(red: 0.48, green: 0.49, blue: 0.51)
+    static var primary: Color { AppTheme.Colors.primary }
+    static var accent: Color { AppTheme.Colors.accent }
+    static var white: Color { AppTheme.Colors.surface }
+    static var background: Color { AppTheme.Colors.background }
+    static let backgroundSplash = Color(AppTheme.Colors.backgroundSplash)
+    static var secondaryText: Color { AppTheme.Colors.secondaryText }
 }

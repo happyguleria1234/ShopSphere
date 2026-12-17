@@ -6,7 +6,7 @@ import SwiftUI
 enum LoginBuilder {
 
     /// Builds the Login screen with its Presenter and Interactor.
-    static func build(onSuccess: @escaping () -> Void) -> some View {
+    @MainActor static func build(onSuccess: @escaping () -> Void) -> some View {
 
         let interactor = LoginInteractor()
 

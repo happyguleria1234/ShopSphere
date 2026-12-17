@@ -13,19 +13,11 @@ struct SplashView: View {
         VStack(spacing: 12) {
 
             Image(systemName: "bag.fill")
-                .font(.system(size: 42, weight: .semibold))
-                .foregroundStyle(AppColors.accent)
-
-            Text("ShopSphere")
-                .font(.system(size: 30, weight: .bold, design: .rounded))
-                .foregroundStyle(AppColors.primary)
-
-            Text("Everything you love, in one place.")
-                .font(.subheadline)
-                .foregroundStyle(AppColors.secondaryText)
+                .font(.system(size: 60, weight: .semibold))
+                .foregroundStyle(AppColors.white)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .background(AppColors.background.ignoresSafeArea())
+        .background(AppColors.backgroundSplash.ignoresSafeArea())
 
         // MARK: Splash Navigation
 
