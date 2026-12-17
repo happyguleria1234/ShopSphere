@@ -13,6 +13,24 @@ struct LoginView: View {
         _presenter = StateObject(wrappedValue: presenter)
     }
 
+    // MARK: Text Field Styling
+
+    /// Shared appearance for the username and password inputs.
+    private var loginTextFieldStyle: AppTextFieldStyle {
+        AppTextFieldStyle(
+            backgroundColor: .white,
+            textColor: AppColors.primary,
+            placeholderColor: AppColors.secondaryText,
+            borderColor: AppColors.secondaryText.opacity(0.25),
+            cornerRadius: 12,
+            borderWidth: 1,
+            backgroundOpacity: 1,
+            horizontalPadding: 16,
+            verticalPadding: 16,
+            font: .body
+        )
+    }
+
     // MARK: View Body
 
     var body: some View {
@@ -35,19 +53,22 @@ struct LoginView: View {
             // MARK: Input Fields
 
             VStack(spacing: 14) {
-                TextField("Username", text: $presenter.username)
-                    .textInputAutocapitalization(.never)
-                    .autocorrectionDisabled()
-                    .textContentType(.username)
-                    .padding()
-                    .background(.white)
-                    .clipShape(RoundedRectangle(cornerRadius: 12))
+                AppTextField(
+                    title: "Username",
+                    text: $presenter.username,
+                    style: loginTextFieldStyle,
+                    textContentType: .username,
+                    autocapitalization: .never,
+                    disablesAutocorrection: true
+                )
 
-                SecureField("Password", text: $presenter.password)
-                    .textContentType(.password)
-                    .padding()
-                    .background(.white)
-                    .clipShape(RoundedRectangle(cornerRadius: 12))
+                AppTextField(
+                    title: "Password",
+                    text: $presenter.password,
+                    type: .secure,
+                    style: loginTextFieldStyle,
+                    textContentType: .password
+                )
             }
 
             // MARK: Error Message
