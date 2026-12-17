@@ -139,8 +139,19 @@ final class LoginInteractor {
         repository.login(username: username, password: password)
     }
 
+    /// Loads the current user and automatically refreshes an expired access token once.
     func currentUser() -> AnyPublisher<AuthUserDTO, NetworkError> {
         repository.currentUser()
+            .catch { [repository] error -> AnyPublisher<AuthUserDTO, NetworkError> in
+                guard case .invalidCredentials = error else {
+                    return Fail(error: error).eraseToAnyPublisher()
+                }
+
+                return repository.refreshSession()
+                    .flatMap { _ in repository.currentUser() }
+                    .eraseToAnyPublisher()
+            }
+            .eraseToAnyPublisher()
     }
 
     func refreshSession() -> AnyPublisher<RefreshTokenResponseDTO, NetworkError> {
