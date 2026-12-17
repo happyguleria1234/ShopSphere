@@ -25,7 +25,7 @@ struct ProductDTO: Decodable, Identifiable {
     let images: [String]
     
     var displayPrice: String {
-        price.formatted(.currency(code: Locale.current.currency?.identifier ?? "USD"))
+        price.formatted(.currency(code: "USD"))
     }
 
     var colorCountLabel: String {
