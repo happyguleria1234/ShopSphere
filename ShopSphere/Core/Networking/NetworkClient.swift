@@ -24,24 +24,28 @@ enum NetworkError: LocalizedError {
     case decoding(Error)
     case encoding(Error)
 
+    // MARK: User-Facing Description
+
     var errorDescription: String? {
         switch self {
         case .invalidResponse:
-            return "The server returned an invalid response."
+            return AppStrings.Network.invalidResponse
 
         case .httpStatus(let statusCode):
-            return "The request failed with status code \(statusCode)."
+            return AppStrings.Network.message(for: statusCode)
 
-        case .transport(let error):
-            return error.localizedDescription
+        case .transport:
+            return AppStrings.Network.noInternet
 
         case .decoding:
-            return "We couldn't read the server response."
+            return AppStrings.Network.decodingFailed
 
         case .encoding:
-            return "We couldn't prepare the request."
+            return AppStrings.Network.requestEncodingFailed
         }
     }
+
+    // MARK: Error Mapping
 
     /// Converts framework errors into the app's networking error type.
     static func map(_ error: Error) -> NetworkError {
@@ -62,8 +66,12 @@ enum NetworkError: LocalizedError {
 /// Performs HTTP requests with URLSession and exposes results as Combine publishers.
 final class NetworkClient: NetworkClientProtocol {
 
+    // MARK: Dependencies
+
     private let session: URLSession
     private let decoder: JSONDecoder
+
+    // MARK: Initialization
 
     init(
         session: URLSession = .shared,
@@ -72,6 +80,8 @@ final class NetworkClient: NetworkClientProtocol {
         self.session = session
         self.decoder = decoder
     }
+
+    // MARK: Request
 
     /// Sends the request, validates its HTTP response, and decodes its body.
     func request<Response: Decodable>(
