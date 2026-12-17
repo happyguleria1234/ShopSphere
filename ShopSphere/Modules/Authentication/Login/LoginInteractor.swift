@@ -3,36 +3,39 @@ import Foundation
 
 // MARK: - Authentication Repository
 
-/// Describes the authentication operations available to the Login module.
+/// Describes authentication and session operations used by the app.
 protocol AuthRepositoryProtocol {
-
-    /// Authenticates a user and publishes the login response.
-    func login(
-        username: String,
-        password: String
-    ) -> AnyPublisher<LoginResponseDTO, NetworkError>
+    func login(username: String, password: String) -> AnyPublisher<LoginResponseDTO, NetworkError>
+    func currentUser() -> AnyPublisher<AuthUserDTO, NetworkError>
+    func refreshSession() -> AnyPublisher<RefreshTokenResponseDTO, NetworkError>
+    func logout()
 }
 
 // MARK: - Authentication Repository Implementation
 
-/// Connects the Login feature to the authentication API through NetworkClient.
+/// Connects authentication use cases to DummyJSON and securely stores tokens.
 final class AuthRepository: AuthRepositoryProtocol {
 
     private let networkClient: NetworkClientProtocol
+    private let tokenStore: TokenStoreProtocol
     private let baseURL = URL(string: "https://dummyjson.com")!
 
-    init(networkClient: NetworkClientProtocol = NetworkClient()) {
+    init(
+        networkClient: NetworkClientProtocol = NetworkClient(),
+        tokenStore: TokenStoreProtocol = KeychainTokenStore()
+    ) {
         self.networkClient = networkClient
+        self.tokenStore = tokenStore
     }
 
-    /// Creates and sends the login request.
+    // MARK: Login
+
+    /// Logs in and saves the returned access and refresh tokens to Keychain.
     func login(
         username: String,
         password: String
     ) -> AnyPublisher<LoginResponseDTO, NetworkError> {
-
         let endpoint = baseURL.appendingPathComponent("auth/login")
-
         var request = URLRequest(url: endpoint)
         request.httpMethod = "POST"
         request.setValue("application/json", forHTTPHeaderField: "Content-Type")
@@ -42,20 +45,88 @@ final class AuthRepository: AuthRepositoryProtocol {
                 LoginRequestDTO(username: username, password: password)
             )
         } catch {
-            return Fail(error: NetworkError.encoding(error))
-                .eraseToAnyPublisher()
+            return Fail(error: NetworkError.encoding(error)).eraseToAnyPublisher()
         }
 
-        return networkClient.request(
-            request,
-            responseType: LoginResponseDTO.self
-        )
+        return networkClient.request(request, responseType: LoginResponseDTO.self)
+            .tryMap { [tokenStore] response in
+                do {
+                    try tokenStore.save(
+                        accessToken: response.accessToken,
+                        refreshToken: response.refreshToken
+                    )
+                } catch {
+                    throw NetworkError.tokenStorage
+                }
+                return response
+            }
+            .mapError { NetworkError.map($0) }
+            .eraseToAnyPublisher()
+    }
+
+    // MARK: Current User
+
+    /// Fetches the signed-in user's profile using the saved access token.
+    func currentUser() -> AnyPublisher<AuthUserDTO, NetworkError> {
+        guard let token = tokenStore.accessToken() else {
+            return Fail(error: NetworkError.invalidCredentials).eraseToAnyPublisher()
+        }
+
+        let endpoint = baseURL.appendingPathComponent("auth/me")
+        var request = URLRequest(url: endpoint)
+        request.httpMethod = "GET"
+        request.setValue("Bearer \(token)", forHTTPHeaderField: "Authorization")
+
+        return networkClient.request(request, responseType: AuthUserDTO.self)
+    }
+
+    // MARK: Refresh Session
+
+    /// Exchanges the saved refresh token for a new access/refresh token pair.
+    func refreshSession() -> AnyPublisher<RefreshTokenResponseDTO, NetworkError> {
+        guard let refreshToken = tokenStore.refreshToken() else {
+            return Fail(error: NetworkError.invalidCredentials).eraseToAnyPublisher()
+        }
+
+        let endpoint = baseURL.appendingPathComponent("auth/refresh")
+        var request = URLRequest(url: endpoint)
+        request.httpMethod = "POST"
+        request.setValue("application/json", forHTTPHeaderField: "Content-Type")
+
+        do {
+            request.httpBody = try JSONEncoder().encode(
+                RefreshTokenRequestDTO(refreshToken: refreshToken)
+            )
+        } catch {
+            return Fail(error: NetworkError.encoding(error)).eraseToAnyPublisher()
+        }
+
+        return networkClient.request(request, responseType: RefreshTokenResponseDTO.self)
+            .tryMap { [tokenStore] response in
+                do {
+                    try tokenStore.save(
+                        accessToken: response.accessToken,
+                        refreshToken: response.refreshToken
+                    )
+                } catch {
+                    throw NetworkError.tokenStorage
+                }
+                return response
+            }
+            .mapError { NetworkError.map($0) }
+            .eraseToAnyPublisher()
+    }
+
+    // MARK: Logout
+
+    func logout() {
+        tokenStore.clear()
     }
 }
 
 // MARK: - Login Interactor
 
-/// Contains the authentication use case for the Login feature.
+/// Contains the authentication use cases exposed to the Login Presenter.
 final class LoginInteractor {
 
     private let repository: AuthRepositoryProtocol
@@ -64,15 +135,19 @@ final class LoginInteractor {
         self.repository = repository
     }
 
-    /// Executes the login use case and returns its publisher to the Presenter.
-    func login(
-        username: String,
-        password: String
-    ) -> AnyPublisher<LoginResponseDTO, NetworkError> {
+    func login(username: String, password: String) -> AnyPublisher<LoginResponseDTO, NetworkError> {
+        repository.login(username: username, password: password)
+    }
 
-        repository.login(
-            username: username,
-            password: password
-        )
+    func currentUser() -> AnyPublisher<AuthUserDTO, NetworkError> {
+        repository.currentUser()
+    }
+
+    func refreshSession() -> AnyPublisher<RefreshTokenResponseDTO, NetworkError> {
+        repository.refreshSession()
+    }
+
+    func logout() {
+        repository.logout()
     }
 }
