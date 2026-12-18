@@ -109,15 +109,19 @@ struct HomeView: View {
 
     // MARK: Categories
 
+    /// Displays category shortcuts in a horizontally scrolling row.
     private var categorySection: some View {
-        HStack(spacing: 0) {
-            ForEach(presenter.categories) { category in
-                CategoryShortcutView(category: category) {
-                    presenter.select(category: category)
+        ScrollView(.horizontal, showsIndicators: false) {
+            HStack(alignment: .top, spacing: 12) {
+                ForEach(presenter.categories) { category in
+                    CategoryShortcutView(category: category) {
+                        presenter.select(category: category)
+                    }
+                    .frame(width: 84)
                 }
             }
+            .padding(.horizontal, 20)
         }
-        .padding(.horizontal, 20)
     }
 
     // MARK: Products
