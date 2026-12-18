@@ -14,9 +14,9 @@ struct CategoryShortcutView: View {
                 Image(systemName: category.symbol)
                     .font(.system(size: 27, weight: .regular))
                     .foregroundStyle(AppTheme.Colors.buttonBGColor)
-                    .frame(width: 72, height: 72)
+                    .frame(width: 84, height: 90)
                     .background(AppTheme.Colors.buttonBGColor.opacity(0.13))
-                    .clipShape(RoundedRectangle(cornerRadius: 17))
+                    .clipShape(RoundedRectangle(cornerRadius: 20))
 
                 Text(category.displayName)
                     .font(.system(size: 12, weight: .medium))
@@ -24,9 +24,8 @@ struct CategoryShortcutView: View {
                     .multilineTextAlignment(.center)
                     .lineLimit(2)
                     .fixedSize(horizontal: false, vertical: true)
-                    .minimumScaleFactor(0.8)
+                    .frame(width: 84, height: 32)
             }
-            .frame(maxWidth: .infinity)
         }
         .buttonStyle(.plain)
     }
