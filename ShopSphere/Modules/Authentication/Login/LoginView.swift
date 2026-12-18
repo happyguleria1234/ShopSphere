@@ -40,13 +40,22 @@ struct LoginView: View {
             // MARK: Header
 
             VStack(alignment: .leading, spacing: 8) {
-                Text(AppStrings.Authentication.welcomeBack)
-                    .font(.system(size: 32, weight: .bold))
-                    .foregroundStyle(AppTheme.Colors.primary)
+                AppText(
+                    title: AppStrings.Authentication.welcomeBack,
+                    style: AppTextStyle(
+                        font: .system(size: 32, weight: .bold),
+                        color: AppTheme.Colors.primary,
+                        weight: .bold
+                    )
+                )
 
-                Text(AppStrings.Authentication.signInSubtitle)
-                    .font(.subheadline)
-                    .foregroundStyle(AppTheme.Colors.secondaryText)
+                AppText(
+                    title: AppStrings.Authentication.signInSubtitle,
+                    style: AppTextStyle(
+                        font: .subheadline,
+                        color: AppTheme.Colors.secondaryText
+                    )
+                )
             }
 
             // MARK: Input Fields
@@ -73,9 +82,13 @@ struct LoginView: View {
             // MARK: Error Message
 
             if let message = presenter.errorMessage {
-                Text(message)
-                    .font(.footnote)
-                    .foregroundStyle(AppTheme.Colors.error)
+                AppText(
+                    title: message,
+                    style: AppTextStyle(
+                        font: .footnote,
+                        color: AppTheme.Colors.error
+                    )
+                )
             }
 
             // MARK: Sign In Button
