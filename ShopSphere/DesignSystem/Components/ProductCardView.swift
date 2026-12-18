@@ -49,26 +49,41 @@ struct ProductCardView: View {
                 .accessibilityLabel(isSaved ? "Remove from wishlist" : "Add to wishlist")
             }
 
-            Text(product.title)
-                .font(.system(size: 16, weight: .semibold))
-                .foregroundStyle(AppTheme.Colors.primary)
-                .lineLimit(1)
+            AppText(
+                title: product.title,
+                style: AppTextStyle(
+                    font: .system(size: 16, weight: .semibold),
+                    color: AppTheme.Colors.primary,
+                    weight: .semibold,
+                    lineLimit: 1
+                )
+            )
 
-            Text(product.category.replacingOccurrences(of: "-", with: " ").capitalized)
-                .font(.system(size: 12, weight: .medium))
-                .foregroundStyle(AppTheme.Colors.secondaryText)
-                .lineLimit(1)
-                .padding(.horizontal, 10)
-                .padding(.vertical, 6)
-                .background(Color.gray.opacity(0.15))
-                .clipShape(RoundedRectangle(cornerRadius: 6))
+            AppText(
+                title: product.category.replacingOccurrences(of: "-", with: " ").capitalized,
+                style: AppTextStyle(
+                    font: .system(size: 12, weight: .medium),
+                    color: AppTheme.Colors.secondaryText,
+                    weight: .medium,
+                    lineLimit: 1
+                )
+            )
+            .padding(.horizontal, 10)
+            .padding(.vertical, 6)
+            .background(Color.gray.opacity(0.15))
+            .clipShape(RoundedRectangle(cornerRadius: 6))
 
             HStack {
-                Text(product.displayPrice)
-                    .font(.system(size: 16, weight: .bold))
-                    .foregroundStyle(AppTheme.Colors.primary)
-                    .lineLimit(1)
-                    .minimumScaleFactor(0.8)
+                AppText(
+                    title: product.displayPrice,
+                    style: AppTextStyle(
+                        font: .system(size: 16, weight: .bold),
+                        color: AppTheme.Colors.primary,
+                        weight: .bold,
+                        lineLimit: 1,
+                        minimumScaleFactor: 0.8
+                    )
+                )
 
                 Spacer(minLength: 4)
 
