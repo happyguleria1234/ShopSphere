@@ -27,7 +27,7 @@ struct HomeView: View {
                     headerSection
                     contentSection
                 }
-                .padding(.bottom, 24)
+                .padding(.bottom, 10)
             }
             .ignoresSafeArea(edges: .top)
         }
@@ -70,7 +70,7 @@ struct HomeView: View {
             .padding(.top, 70)
             Spacer(minLength: 0)
         }
-        .frame(height: 270)
+        .frame(height: 260)
         .frame(maxWidth: .infinity)
         .background(AppTheme.Colors.buttonBGColor)
         .clipShape(
@@ -93,7 +93,7 @@ struct HomeView: View {
             VStack(spacing: 0) {
                 if let featuredProduct = presenter.featuredProduct {
                     FeaturedProductCard(product: featuredProduct)
-                        .padding(.top, -132)
+                        .padding(.top, -120)
                 }
 
                 if !presenter.categories.isEmpty {
@@ -102,7 +102,7 @@ struct HomeView: View {
                 }
 
                 productsSection
-                    .padding(.top, 38)
+                    .padding(.top, 20)
             }
         }
     }

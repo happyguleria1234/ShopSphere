@@ -21,7 +21,9 @@ struct CategoryShortcutView: View {
                 Text(category.displayName)
                     .font(.system(size: 12, weight: .medium))
                     .foregroundStyle(AppTheme.Colors.primary)
-                    .lineLimit(1)
+                    .multilineTextAlignment(.center)
+                    .lineLimit(2)
+                    .fixedSize(horizontal: false, vertical: true)
                     .minimumScaleFactor(0.8)
             }
             .frame(maxWidth: .infinity)

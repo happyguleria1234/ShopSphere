@@ -94,12 +94,10 @@ final class HomeRepository: HomeInteractorProtocol {
     private static func storefrontCategories(
         from categories: [ProductCategoryDTO]
     ) -> [ProductCategoryDTO] {
-        let fashionCategories = categories.filter {
-            let slug = $0.slug
-            return slug.contains("mens-")
-                || slug.contains("womens-")
-                || slug == "tops"
+
+        return categories.filter { category in
+            !category.slug.contains("mens-")
+            && !category.slug.contains("womens-")
         }
-        return Array(fashionCategories.prefix(4))
     }
 }
