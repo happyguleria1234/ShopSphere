@@ -45,9 +45,16 @@ struct AppButton: View {
     var body: some View {
         Button(action: action) {
             ZStack {
-                Text(title)
-                    .font(configuration.font)
-                    .opacity(isLoading ? 0 : 1)
+                AppText(
+                    title: title,
+                    style: AppTextStyle(
+                        font: configuration.font,
+                        color: currentForegroundColor,
+                        weight: .semibold,
+                        alignment: .center
+                    )
+                )
+                .opacity(isLoading ? 0 : 1)
 
                 if isLoading {
                     ProgressView()
