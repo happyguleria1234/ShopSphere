@@ -129,20 +129,31 @@ struct HomeView: View {
     private var productsSection: some View {
         VStack(alignment: .leading, spacing: 22) {
             HStack {
-                Text("New Products")
-                    .font(.system(size: 23, weight: .bold))
-                    .foregroundStyle(AppTheme.Colors.primary)
+                AppText(
+                    title: "New Products",
+                    style: AppTextStyle(
+                        font: .system(size: 23, weight: .bold),
+                        color: AppTheme.Colors.primary,
+                        weight: .bold
+                    )
+                )
 
                 Spacer()
 
                 Button(action: presenter.showAllProducts) {
-                    Text("View all")
-                        .font(.system(size: 15, weight: .semibold))
-                        .foregroundStyle(.white)
-                        .padding(.horizontal, 17)
-                        .frame(height: 50)
-                        .background(AppTheme.Colors.buttonBGColor)
-                        .clipShape(RoundedRectangle(cornerRadius: 12))
+                    AppText(
+                        title: "View all",
+                        style: AppTextStyle(
+                            font: .system(size: 15, weight: .semibold),
+                            color: .white,
+                            weight: .semibold,
+                            alignment: .center
+                        )
+                    )
+                    .padding(.horizontal, 17)
+                    .frame(height: 50)
+                    .background(AppTheme.Colors.buttonBGColor)
+                    .clipShape(RoundedRectangle(cornerRadius: 12))
                 }
             }
             .padding(.horizontal, 28)
@@ -154,10 +165,14 @@ struct HomeView: View {
             }
 
             if let error = presenter.errorMessage {
-                Text(error)
-                    .font(.footnote)
-                    .foregroundStyle(AppTheme.Colors.error)
-                    .padding(.horizontal, 28)
+                AppText(
+                    title: error,
+                    style: AppTextStyle(
+                        font: .footnote,
+                        color: AppTheme.Colors.error
+                    )
+                )
+                .padding(.horizontal, 28)
             }
 
             ScrollView(.horizontal, showsIndicators: false) {
@@ -186,9 +201,15 @@ struct HomeView: View {
             Image(systemName: "wifi.exclamationmark")
                 .font(.system(size: 30))
                 .foregroundStyle(AppTheme.Colors.secondaryText)
-            Text(message)
-                .multilineTextAlignment(.center)
-                .foregroundStyle(AppTheme.Colors.secondaryText)
+            AppText(
+                title: message,
+                style: AppTextStyle(
+                    font: .body,
+                    color: AppTheme.Colors.secondaryText,
+                    alignment: .center,
+                    fixedSizeVertical: true
+                )
+            )
             AppButton(title: AppStrings.Common.retry, action: presenter.loadHome)
                 .padding(.horizontal, 40)
         }
@@ -234,26 +255,47 @@ private struct FeaturedProductCard: View {
             .clipShape(RoundedRectangle(cornerRadius: 17))
 
             VStack(alignment: .leading, spacing: 7) {
-                Text("Popular")
-                    .font(.system(size: 16, weight: .medium))
-                    .foregroundStyle(AppTheme.Colors.primary)
+                AppText(
+                    title: "Popular",
+                    style: AppTextStyle(
+                        font: .system(size: 16, weight: .medium),
+                        color: AppTheme.Colors.primary,
+                        weight: .medium
+                    )
+                )
 
-                Text(product.title)
-                    .font(.system(size: 18, weight: .bold))
-                    .foregroundStyle(AppTheme.Colors.primary)
-                    .lineLimit(2)
+                AppText(
+                    title: product.title,
+                    style: AppTextStyle(
+                        font: .system(size: 18, weight: .bold),
+                        color: AppTheme.Colors.primary,
+                        weight: .bold,
+                        lineLimit: 2
+                    )
+                )
 
-                Text(product.displayPrice)
-                    .font(.system(size: 15, weight: .semibold))
-                    .foregroundStyle(AppTheme.Colors.secondaryText)
+                AppText(
+                    title: product.displayPrice,
+                    style: AppTextStyle(
+                        font: .system(size: 15, weight: .semibold),
+                        color: AppTheme.Colors.secondaryText,
+                        weight: .semibold
+                    )
+                )
 
-                Text("Buy now")
-                    .font(.system(size: 15, weight: .semibold))
-                    .foregroundStyle(.white)
-                    .padding(.horizontal, 16)
-                    .frame(height: 42)
-                    .background(AppTheme.Colors.primary)
-                    .clipShape(RoundedRectangle(cornerRadius: 11))
+                AppText(
+                    title: "Buy now",
+                    style: AppTextStyle(
+                        font: .system(size: 15, weight: .semibold),
+                        color: .white,
+                        weight: .semibold,
+                        alignment: .center
+                    )
+                )
+                .padding(.horizontal, 16)
+                .frame(height: 42)
+                .background(AppTheme.Colors.primary)
+                .clipShape(RoundedRectangle(cornerRadius: 11))
             }
             .frame(maxWidth: .infinity, alignment: .leading)
         }
