@@ -18,13 +18,18 @@ struct CategoryShortcutView: View {
                     .background(AppTheme.Colors.buttonBGColor.opacity(0.13))
                     .clipShape(RoundedRectangle(cornerRadius: 20))
 
-                Text(category.displayName)
-                    .font(.system(size: 12, weight: .medium))
-                    .foregroundStyle(AppTheme.Colors.primary)
-                    .multilineTextAlignment(.center)
-                    .lineLimit(2)
-                    .fixedSize(horizontal: false, vertical: true)
-                    .frame(width: 84, height: 32)
+                AppText(
+                    title: category.displayName,
+                    style: AppTextStyle(
+                        font: .system(size: 12, weight: .medium),
+                        color: AppTheme.Colors.primary,
+                        weight: .medium,
+                        alignment: .center,
+                        lineLimit: 2,
+                        fixedSizeVertical: true
+                    )
+                )
+                .frame(width: 84, height: 32)
             }
         }
         .buttonStyle(.plain)
