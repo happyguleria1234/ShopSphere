@@ -22,8 +22,15 @@ struct MainTabView: View {
             // MARK: Wishlist Tab
 
             NavigationStack {
-                Text("Wishlist")
-                    .navigationTitle("Wishlist")
+                AppText(
+                    title: "Wishlist",
+                    style: AppTextStyle(
+                        font: .title2,
+                        color: AppTheme.Colors.primary,
+                        weight: .semibold
+                    )
+                )
+                .navigationTitle("Wishlist")
             }
             .tabItem {
                 Label("Wishlist", systemImage: "heart")
@@ -32,8 +39,15 @@ struct MainTabView: View {
             // MARK: Cart Tab
 
             NavigationStack {
-                Text("Cart")
-                    .navigationTitle("Cart")
+                AppText(
+                    title: "Cart",
+                    style: AppTextStyle(
+                        font: .title2,
+                        color: AppTheme.Colors.primary,
+                        weight: .semibold
+                    )
+                )
+                .navigationTitle("Cart")
             }
             .tabItem {
                 Label("Cart", systemImage: "cart")
@@ -42,8 +56,15 @@ struct MainTabView: View {
             // MARK: Account Tab
 
             NavigationStack {
-                Text("Account")
-                    .navigationTitle("Account")
+                AppText(
+                    title: "Account",
+                    style: AppTextStyle(
+                        font: .title2,
+                        color: AppTheme.Colors.primary,
+                        weight: .semibold
+                    )
+                )
+                .navigationTitle("Account")
             }
             .tabItem {
                 Label("Account", systemImage: "person")
